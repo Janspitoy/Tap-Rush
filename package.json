@@ -28,7 +28,7 @@
     "plugins": {
       "cordova-plugin-device": {},
       "admob-plus-cordova": {
-        "ADMOB_APP_ID": "ca-app-pub-4411114348896099~7459878841",
+        "ADMOB_APP_ID": "ca-app-pub-xxx~yyy",
         "APP_ID_ANDROID": "ca-app-pub-xxx~yyy",
         "PLAY_SERVICES_VERSION": "23.2.0"
       },
