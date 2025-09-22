@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1090082889093",
+    "project_id": "tap-rush-cfa04",
+    "storage_bucket": "tap-rush-cfa04.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1090082889093:android:877f750bc55d300d0878ec",
+        "android_client_info": {
+          "package_name": "com.touchcraft.taprush"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDauT3xYu2Tx-AO_7vIxG3Hjw5uatzRyvo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src *; img-src 'self' data: content:;">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover, user-scalable=no, maximum-scale=1, minimum-scale=1">
+        <meta name="color-scheme" content="light dark">
+        <link rel="stylesheet" href="css/index.css">
+        <!-- <title>Tap Rush</title> -->
+    </head>
+    <body>
+
+        <div id="loading-screen" class="screen active">
+            <div id="progress-container">
+                <div id="progress-bar">
+                    <div id="progress-bar-fill"></div>
+                    <p id="loading-text">0%</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="main-menu-screen" class="screen">
+            <div class="top-bar">
+                <div class="currency-display record-bg">
+                    <span id="main-menu-highscore">0</span>
+                </div>
+                <div class="currency-display crystals-bg">
+                    <span id="main-menu-crystals">0</span>
+                    <button id="add-crystals-button" class="plus-button open-crystal-shop">+</button>
+                </div>
+            </div>
+
+            <div class="main-buttons">
+                <button id="play-button" class="game-button"><img src="img/Assets/play_btn.png" alt="Play"></button>
+                <button id="music-collection-button" class="game-button"><img src="img/Assets/music_btn.png" alt="Music"></button>
+                <button id="location-collection-button" class="game-button"><img src="img/Assets/location_btn.png" alt="Location"></button>
+            </div>
+
+            <div class="bottom-bar">
+                <button id="settings-button" class="icon-button"><img src="img/Assets/settings_btn.png" alt="Settings"></button>
+                <button id="shop-button" class="icon-button"><img src="img/Assets/shop_btn.png" alt="Shop"></button>
+                <button id="info-button" class="icon-button"><img src="img/Assets/info_btn.png" alt="Info"></button>
+            </div>
+        </div>
+
+        <div id="mode-selection-screen" class="screen">
+            <div class="top-bar">
+                <button class="back-button" data-target="main-menu-screen"><img src="img/Assets/back_btn.png" alt="Back"></button>
+            </div>
+            <div class="content-container">
+                <div class="main-content">
+                    <h2>Select Mode</h2>
+                    <button id="time-attack-button" class="game-button mode-button"><img src="img/Assets/time_attack_btn.png" alt="Time Attack"></button>
+                    <button id="endless-button" class="game-button mode-button"><img src="img/Assets/endless_btn.png" alt="Endless"></button>
+                    <button id="falling-button" class="game-button mode-button"><img src="img/Assets/falling_btn.png" alt="Falling"></button>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <button class="nav-settings-button icon-button" data-target="settings-screen"><img src="img/Assets/settings_btn.png" alt="Settings"></button>
+                <button class="nav-shop-button icon-button" data-target="shop-screen"><img src="img/Assets/shop_btn.png" alt="Shop"></button>
+                <button class="nav-info-button icon-button" data-target="collections-screen"><img src="img/Assets/info_btn.png" alt="Info"></button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="top-left-hud">
+                <div class="hud-item score-bg"><span id="score">0</span></div>
+            </div>
+            <div class="top-right-hud">
+                <button id="pause-button" class="icon-button"><img src="img/Assets/pause_icon.png" alt="Pause"></button>
+                <div id="timer-container" class="hud-item timer-bg"><span id="timer">01:00</span></div>
+                <div id="lives-container" class="hud-item lives-bg"></div>
+            </div>
+            <div id="game-area-container">
+                <div id="game-area">
+                    <div id="red-line"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pause-screen" class="screen modal overlay">
+            <div class="modal-content">
+                <h2>Paused</h2>
+                <button id="resume-button" class="menu-button"><img src="img/Assets/resume.png" alt="Resume"></button>
+                <button id="restart-button" class="menu-button"><img src="img/Assets/restart.png" alt="Restart"></button>
+                <button id="pause-main-menu-button" class="back-button menu-button" data-target="main-menu-screen"><img src="img/Assets/main_menu.png" alt="Main Menu"></button>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="screen modal overlay">
+            <div class="modal-content">
+                <h2 id="game-over-title">Game Over</h2>
+                <div class="new-record-banner">
+                    <span>NEW RECORD!</span>
+                </div>
+                <div class="game-over-scores">
+                    <div class="hud-item score-bg"><span id="final-score">0</span></div>
+                    <div class="hud-item record-bg"><span id="high-score">0</span></div>
+                    <div class="hud-item crystals-bg"><span id="crystals-collected">0</span></div>
+                </div>
+                <button id="double-crystals-button" class="menu-button"><img src="img/Assets/x2_crystals.png" alt="X2 Crystals (Ad)"></button>
+                <button id="try-again-button" class="menu-button"><img src="img/Assets/try_again.png" alt="Try Again"></button>
+                <button id="game-over-main-menu-button" class="back-button menu-button" data-target="main-menu-screen"><img src="img/Assets/main_menu.png" alt="Main Menu"></button>
+            </div>
+        </div>
+
+        <div id="crystal-shop-screen" class="screen modal overlay">
+            <div class="top-bar">
+                <button id="crystal-shop-back-button" class="back-button" data-target="main-menu-screen"><img src="img/Assets/back_btn.png" alt="Back"></button>
+            </div>
+            <div class="modal-content">
+                <h2>Get More Crystals</h2>
+                <div class="crystal-offers-container">
+                    <div class="crystal-offer-row">
+                        <span class="crystal-amount">+250 <img src="img/Assets/crystal.png"></span>
+                        <button class="menu-button special-button get-crystals-btn" data-offer-id="100" data-amount="250" data-required="1">Watch 1 Ad</button>
+                    </div>
+                    <div class="crystal-offer-row">
+                        <span class="crystal-amount">+750 <img src="img/Assets/crystal.png"></span>
+                        <button class="menu-button special-button get-crystals-btn" data-offer-id="1000" data-amount="750" data-required="2">Watch 2 Ads</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="settings-screen" class="screen">
+
+            <div class="top-bar">
+                <button id="settings-back-button" class="back-button" data-target="main-menu-screen"><img src="img/Assets/back_btn.png" alt="Back"></button>
+            </div>
+            <div class="content-container">
+                <div class="main-content">
+                    <h2>Settings</h2>
+                    <div class="setting-row">
+                        <span>Music</span>
+                        <label class="switch">
+                            <input type="checkbox" id="music-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <span>Sound FX</span>
+                        <label class="switch">
+                            <input type="checkbox" id="sound-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <span>Vibration</span>
+                        <label class="switch">
+                            <input type="checkbox" id="vibration-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <button id="save-settings-button" class="menu-button"><img src="img/Assets/save.png" alt="Save"></button>
+                </div>
+                <div class="support-section">
+                    <img src="img/Assets/support.svg" alt="Support Icon">
+                    <span>Support</span>
+                    <p class="version">v1.0.0</p>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <button class="nav-settings-button icon-button" data-target="settings-screen"><img src="img/Assets/settings_btn.png" alt="Settings"></button>
+                <button class="nav-shop-button icon-button" data-target="shop-screen"><img src="img/Assets/shop_btn.png" alt="Shop"></button>
+                <button class="nav-info-button icon-button" data-target="collections-screen"><img src="img/Assets/info_btn.png" alt="Info"></button>
+            </div>
+        </div>
+
+        <div id="shop-screen" class="screen">
+            <div class="top-bar">
+                <button class="back-button" data-target="main-menu-screen"><img src="img/Assets/back_btn.png" alt="Back"></button>
+                 <div class="currency-display crystals-bg">
+                    <span id="shop-crystals">0</span>
+                    <button class="plus-button open-crystal-shop">+</button>
+                </div>
+            </div>
+            <div class="content-container">
+                <div class="shop-tabs">
+                    <button id="show-locations-btn" class="shop-tab-button active">Locations</button>
+                    <button id="show-music-btn" class="shop-tab-button">Music</button>
+                </div>
+                <div id="shop-items-container" class="shop-items-grid">
+                    </div>
+            </div>
+            <div class="bottom-bar">
+                <button class="nav-settings-button icon-button" data-target="settings-screen"><img src="img/Assets/settings_btn.png" alt="Settings"></button>
+                <button class="nav-shop-button icon-button" data-target="shop-screen"><img src="img/Assets/shop_btn.png" alt="Shop"></button>
+                <button class="nav-info-button icon-button" data-target="location-collections-screen"><img src="img/Assets/info_btn.png" alt="Info"></button>
+            </div>
+        </div>
+
+        <div id="location-collections-screen" class="screen">
+            <div class="top-bar">
+                <button class="back-button" data-target="main-menu-screen"><img src="img/Assets/back_btn.png" alt="Back"></button>
+            </div>
+            <div class="content-container">
+                <h1>My Locations</h1>
+                <div id="location-collections-items-container" class="shop-items-grid">
+                     </div>
+            </div>
+            <div class="bottom-bar">
+                <button class="nav-settings-button icon-button" data-target="settings-screen"><img src="img/Assets/settings_btn.png" alt="Settings"></button>
+                <button class="nav-shop-button icon-button" data-target="shop-screen"><img src="img/Assets/shop_btn.png" alt="Shop"></button>
+                <button class="nav-info-button icon-button" data-target="location-collections-screen"><img src="img/Assets/info_btn.png" alt="Info"></button>
+            </div>
+        </div>
+
+        <div id="music-collections-screen" class="screen">
+            <div class="top-bar">
+                <button class="back-button" data-target="main-menu-screen"><img src="img/Assets/back_btn.png" alt="Back"></button>
+            </div>
+            <div class="content-container">
+                <h1>My Music</h1>
+                <div id="music-collections-items-container" class="shop-items-grid">
+                     </div>
+            </div>
+            <div class="bottom-bar">
+                <button class="nav-settings-button icon-button" data-target="settings-screen"><img src="img/Assets/settings_btn.png" alt="Settings"></button>
+                <button class="nav-shop-button icon-button" data-target="shop-screen"><img src="img/Assets/shop_btn.png" alt="Shop"></button>
+                <button class="nav-info-button icon-button" data-target="location-collections-screen"><img src="img/Assets/info_btn.png" alt="Info"></button>
+            </div>
+        </div>
+
+        <script src="cordova.js"></script>
+        <script src="js/index.js"></script>
+    </body>
+</html>

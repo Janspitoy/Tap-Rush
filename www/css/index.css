@@ -1,0 +1,1086 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+body {
+    background-image: url('../img/Backgrounds/forest_location.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Screen display logic */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Main content for pages with navigation */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+
+/* --- ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ КОНТЕЙНЕРА МЕНЮ --- */
+.content-container {
+    background-color: rgba(0, 0, 0, 0.2); /* Фон как у модальных окон */
+    border: 3px solid rgba(0, 0, 0, 0.2);
+    border-radius: 30px;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* Изменено для магазина */
+    gap: 15px;
+    backdrop-filter: blur(5px);
+    flex-grow: 1; /* Позволяем контейнеру занять доступное пространство */
+    margin: 15px 0; /* Добавляем небольшой отступ сверху и снизу */
+    overflow-y: auto; /* Добавлено для прокрутки в магазине */
+}
+
+/* --- ИЗМЕНЕНИЯ ДЛЯ ЭКРАНОВ --- */
+/* Убираем затемнение, чтобы был виден основной фон */
+#mode-selection-screen,
+#pre-game-screen,
+#shop-screen,
+#settings-screen,
+#collections-screen {
+    background-color: transparent;
+}
+
+/* Styles for the standard Cordova block */
+#deviceready { text-align: center; }
+.event.listening { display: none; }
+.event.received { display: block; }
+@keyframes fade {
+    from { opacity: 1.0; }
+    50% { opacity: 0.4; }
+    to { opacity: 1.0; }
+}
+.blink {
+    animation:fade 3000ms infinite;
+    -webkit-animation:fade 3000ms infinite;
+}
+
+/* --- ИГРОВЫЕ ЭЛЕМЕНТЫ (КРИСТАЛЛЫ И Т.Д.) --- */
+
+.crystal-item {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background-image: url('../img/Assets/crystal.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    animation: flicker 1s infinite;
+    z-index: 50;
+}
+
+.floating-text {
+    position: fixed;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffeb3b;
+    text-shadow: 0 0 5px #000;
+    pointer-events: none;
+    animation: float-up-fade 1.5s ease-out forwards;
+    z-index: 200;
+}
+
+
+/* Button Styles */
+.game-button, .menu-button, .icon-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+.game-button img { width: 250px; }
+.icon-button img { width: 60px; }
+
+/* New class for mode buttons with a height of 70px */
+.mode-button img {
+    width: 175px !important;
+    object-fit: cover;
+}
+
+.menu-button {
+    background-color: transparent; /* Убираем фон по умолчанию */
+    color: white;
+    padding: 0; /* Убираем внутренние отступы */
+    border-radius: 40px !important; /* Сохраняем скругление для контейнера */
+    border: none; /* Убираем рамку по умолчанию */
+    font-size: 1.2em;
+    margin: 5px 10px; /* Немного уменьшаем отступы */
+    width: 218px;
+    height: 65px;
+    max-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-button img {
+    width: 218px; /* Картинка занимает всю ширину кнопки */
+    height: auto;
+}
+
+/* Этот стиль применяется только к кнопкам, которые должны выглядеть как текст */
+.special-button {
+    background: linear-gradient(45deg, #ffc107, #ff9800);
+    color: white;
+    font-weight: bold;
+    border: 2px solid white !important; /* Важно, чтобы переопределить стили .menu-button */
+    border-radius: 25px;
+    padding: 15px 30px !important; /* Важно, чтобы переопределить стили .menu-button */
+}
+.special-button:disabled {
+    background: grey;
+    opacity: 0.7;
+}
+
+/* Main menu - special structure */
+#main-menu-screen {
+    justify-content: space-between;
+}
+
+/* --- Специфичный размер для кнопки "Main Menu" --- */
+.menu-button[data-target="main-menu-screen"] {
+    width: 218px;
+    height: 65px;
+}
+
+/* Top bar */
+.top-bar {
+    display: flex;
+    width: 100%;
+    padding: 10px;
+    padding-top: 20px;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* --- ИГРОВОЙ ЭКРАН - HUD --- */
+#game-screen {
+    padding: 0;
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.top-left-hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+}
+
+.top-right-hud {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-direction: row-reverse;
+}
+
+.hud-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #5d4037;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    text-align: center;
+    height: 50px;
+    min-width: 120px;
+    padding: 0 15px;
+}
+
+/* --- Стили для экрана Game Over (доработка) --- */
+#game-over-screen .hud-item {
+    margin-left: 0;
+    width: 100%;
+    height: 65px; /* Немного увеличим высоту для крупного текста */
+    justify-content: center;
+}
+
+#game-over-screen .hud-item span {
+    font-family: 'Nunito', sans-serif; /* Используем более "игровой" шрифт */
+    font-size: 2.2em; /* Значительно увеличиваем размер цифр */
+    color: white; /* Белый цвет для лучшей читаемости */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5); /* Добавляем тень для объема */
+}
+
+#pause-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#pause-button img {
+    width: 35px;
+    height: auto;
+}
+
+.lives-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 10px;
+    background-image: url('../img/Assets/timer_section.png');
+    height: 50px;
+    min-width: 140px;
+}
+
+.life-icon {
+    width: 25px;
+    height: auto;
+}
+
+.score-bg { background-image: url('../img/Assets/score_section.png'); }
+.timer-bg { background-image: url('../img/Assets/timer_section.png'); }
+.record-bg { background-image: url('../img/Assets/record_section.png'); }
+
+/* --- Адаптивность HUD --- */
+@media (max-width: 480px) {
+    .top-left-hud { top: 15px; left: 15px; }
+    .top-right-hud { top: 15px; right: 15px; gap: 8px; }
+    .hud-item { font-size: 1em; height: 60px; min-width: 130px; padding: 0px; margin-left: 20px; }
+    #pause-button { width: 45px; height: 45px; }
+    #pause-button img { width: 30px; }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .hud-item { font-size: 1.1em; height: 70px; min-width: 150px; margin-left: 70px; }
+}
+
+@media (min-width: 769px) {
+    .hud-item { font-size: 1.2em; height: 55px; min-width: 140px; padding: 0 20px; margin-left: 70px; }
+    #pause-button { width: 55px; height: 55px; }
+    #pause-button img { width: 40px; }
+}
+
+/* Bottom navigation bar */
+.bottom-bar {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 45px;
+    padding: 10px;
+    padding-bottom: 50px;
+}
+
+.currency-display {
+    width: 150px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4em;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    padding: 0;
+}
+
+.plus-button {
+    font-family: 'Varela Round', sans-serif;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 21px;
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+    color: #27ae60;
+    font-size: 45px;
+    font-weight: 900;
+    line-height: 24px;
+    text-align: center;
+    padding: 0;
+    cursor: pointer;
+}
+
+.crystals-bg { background-image: url('../img/Assets/crystals_section.png'); }
+.coins-bg { background-image: url('../img/Assets/record_section.png'); }
+
+/* --- Модальные окна (Пауза и Game Over) --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: rgba(255, 255, 255, 0.3);/* Фон чуть темнее */
+    border: 3px solid rgba(0, 0, 0, 0.2);
+    border-radius: 30px;
+    padding: 45px;
+    width: 95%;
+    max-width: 500px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(5px); /* Эффект размытия фона */
+    position: relative;
+}
+
+/* Sets a common size for all main buttons */
+.game-button img {
+    width: 250px;
+}
+
+
+#start-countdown-button img {
+    width: 150px !important;
+}
+
+/* Main container for menu buttons */
+.main-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#play-button img {
+    margin-bottom: 50px !important;
+    margin-top: 70px !important;
+}
+
+#music-collection-button img,
+#location-collection-button img {
+    width: 200px;
+}
+
+/* Style for the back button with an image */
+.back-button {
+    background: none;
+    border: none;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.back-button img {
+    width: 100%;
+}
+
+.screen:not(#main-menu-screen) .top-bar .back-button {
+    align-self: flex-start;
+}
+
+#game-area-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 80px 20px 20px 20px;
+}
+
+#game-area {
+    width: 100%;
+    height: 85%;
+    /* Стили, примененные от .content-container */
+    background-color: rgba(0, 0, 0, 0.2); /* Фон как у модальных окон */
+    backdrop-filter: blur(5px);
+    /* Существующие стили, которые остаются без изменений */
+    border: 3px solid rgba(0, 0, 0, 0.2);
+    border-radius: 30px;
+    position: relative;
+    margin-bottom: 70px;
+}
+
+.click-button {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-image: url('../img/Assets/click_button.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    z-index: 50;
+    animation: pulse 1s infinite alternate;
+}
+
+.falling-button {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-image: url('../img/Assets/click_button.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    z-index: 50;
+    animation: pulse 1s infinite alternate;
+}
+
+
+@keyframes fade-out-and-rotate {
+    from {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0.5) rotate(90deg);
+        opacity: 0;
+    }
+}
+/* --- Стили для экрана Game Over --- */
+
+.game-over-scores {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    align-items: center;
+}
+
+.score-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 10px 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    width: 90%;
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    min-height: 60px;
+}
+
+.score-display .score-icon {
+    width: 35px;
+    height: auto;
+    margin-right: 15px;
+}
+
+.special-button {
+    background: linear-gradient(45deg, #ffc107, #ff9800);
+    color: white;
+    font-weight: bold;
+    border: 2px solid white;
+    border-radius: inherit;
+}
+.special-button:disabled {
+    background: grey;
+    opacity: 0.7;
+}
+
+/* --- Стили для НОВОГО РЕКОРДА --- */
+.new-record-banner {
+    display: none;
+    font-size: 2.5em;
+    font-weight: 900;
+    color: #ffd700;
+    text-shadow: 0 0 5px #ffc400; /* Тень поменьше */
+}
+
+.modal-content.new-record-achieved {
+    animation: newRecordAnimation 1.5s ease-out forwards;
+}
+
+.modal-content.new-record-achieved .new-record-banner {
+    display: block;
+    animation: pop-in 0.6s ease-out forwards; /* Новая анимация */
+}
+
+.modal-content.new-record-achieved .high-score {
+    color: #ffd700;
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+
+/* --- Анимации --- */
+
+/* Новая анимация для рекорда */
+@keyframes pop-in {
+    0% { transform: scale(0); opacity: 0; }
+    80% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* Анимация для кристаллов */
+@keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+/* Анимация для всплывающего текста */
+@keyframes float-up-fade {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-60px); opacity: 0; }
+}
+
+/* --- Анимация "прыжка" для чисел --- */
+@keyframes jump-in {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.25) rotate(-5deg); }
+    80%  { transform: scale(0.95); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Класс, который запускает анимацию */
+#game-over-screen .hud-item span.counted-in {
+    /* inline-block нужен, чтобы transform работал корректно */
+    display: inline-block;
+    animation: jump-in 0.5s ease-out;
+}
+
+/* --- Стиль для нового рекорда --- */
+#game-over-screen .hud-item.new-record-highlight span {
+    color: #ffd700; /* Золотой цвет */
+    font-size: 2.6em; /* Еще немного больше, чем обычные цифры */
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7); /* Более выраженная тень */
+}
+
+
+/* --- СТИЛИ ДЛЯ ЭКРАНА НАСТРОЕК --- */
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 280px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+}
+
+.setting-row span {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* Стили для переключателя (toggle switch) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: #2196F3;
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* Кнопка "Удалить данные" */
+.danger-button {
+    background-color: #c0392b !important;
+    border: 2px solid #e74c3c !important;
+    color: white;
+    font-weight: bold;
+    padding: 15px 30px !important;
+    border-radius: 25px;
+    width: 80%;
+    max-width: 300px;
+}
+
+/* Секция поддержки */
+.support-section {
+    text-align: center;
+    margin-top: auto; /* Прижимаем к низу контейнера */
+    padding-top: 20px;
+}
+.support-section img {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-bottom: 2px;
+}
+.support-section span {
+    font-size: 1.2em;
+    vertical-align: middle;
+}
+.support-section .version {
+    font-size: 0.8em;
+    color: #bdc3c7;
+    margin-top: 5px;
+}
+
+#save-settings-button img {
+    width: 50%;
+    height: auto;
+}
+
+/* --- НОВЫЕ СТИЛИ ДЛЯ АНИМАЦИИ КНОПОК --- */
+
+/* Базовое состояние кнопки, готовим к анимации */
+.click-button, .falling-button {
+    /* ... все ваши существующие стили для .click-button ... */
+    transform: scale(1);
+    opacity: 1;
+    /* Делаем анимацию исчезновения плавной, если она прервется */
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+
+/* Класс для анимации ПОЯВЛЕНИЯ */
+.click-button.appearing, .falling-button.appearing {
+    animation: scale-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Класс для анимации ИСЧЕЗНОВЕНИЯ */
+.click-button.disappearing, .falling-button.disappearing {
+    animation: scale-out 0.4s ease-in forwards;
+}
+
+/* Анимация ПОЯВЛЕНИЯ (увеличение) */
+@keyframes scale-in {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Анимация ИСЧЕЗНОВЕНИЯ (уменьшение) */
+@keyframes scale-out {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+
+/* --- НОВЫЙ СТИЛЬ ДЛЯ ЭФФЕКТА НАЖАТИЯ КНОПОК ИНТЕРФЕЙСА (v2) --- */
+
+/* Готовим контейнеры кнопок к плавному уменьшению */
+.menu-button, .icon-button, .special-button, .back-button, .game-button, .shop-tab-button, .shop-item-button {
+    transition: transform 0.1s ease-out;
+}
+
+/* Готовим сами ИЗОБРАЖЕНИЯ внутри кнопок к плавному изменению фильтров */
+.menu-button img, .icon-button img, .special-button img, .back-button img, .game-button img {
+    transition: filter 0.1s ease-out;
+}
+
+/* Применяем эффект уменьшения на весь контейнер кнопки при нажатии */
+.menu-button:active, .icon-button:active, .special-button:active, .back-button:active, .game-button:active, .shop-tab-button:active, .shop-item-button:active {
+    transform: scale(0.95); /* Немного уменьшаем кнопку */
+}
+
+/* А тень и затемнение применяем ТОЛЬКО К ИЗОБРАЖЕНИЮ внутри кнопки */
+.menu-button:active img, .icon-button:active img, .special-button:active img, .back-button:active img, .game-button:active img {
+    /* drop-shadow - создает тень по контуру картинки.
+      brightness(0.9) - слегка затемняет картинку, имитируя нажатие.
+    */
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.6)) brightness(0.9);
+}
+
+
+/* --- SHOP STYLES --- */
+
+.shop-tabs {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 15px;
+    border-bottom: 2px solid darkgreen;
+}
+
+.shop-tab-button {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 1.3em;
+    font-weight: bold;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 15px 15px 0 0;
+}
+
+.shop-tab-button.active {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-top: 2px solid rgba(0, 0, 0, 0.2);
+    border-left: 2px solid rgba(0, 0, 0, 0.2);
+    border-right: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.shop-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    width: 100%;
+    padding: 10px;
+}
+
+.shop-item {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 3px solid rgba(0, 0, 0, 0.2);
+    border-radius: 15px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: center;
+}
+
+.shop-item.active {
+    border-color: #ffd700; /* Gold color for active item */
+    box-shadow: 0 0 10px #ffd700;
+}
+
+.shop-item-preview {
+    width: 100%;
+    height: 80px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Added for play button positioning */
+    position: relative;
+}
+
+/* MODIFICATION START: Styles for Music Item Preview */
+.shop-item-preview.music {
+    /* Use a generic background that looks good when cropped with "cover" */
+    background-image: url('../img/Assets/music_icon_placeholder.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.play-pause-icon {
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background-image: url('../img/Assets/play_icon.png'); /* Play icon by default */
+    background-size: 60%;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.2s;
+}
+
+
+
+.play-pause-icon.playing {
+    background-image: url('../img/Assets/pause_icon1.png'); /* Pause icon when playing */
+}
+
+.shop-item.locked .shop-item-preview {
+    filter: grayscale(100%);
+}
+
+.shop-item-name {
+    font-size: 1em;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.shop-item-button {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy-button {
+    background-color: #27ae60;
+    color: white;
+}
+.buy-button:disabled {
+    background-color: #555;
+    color: #ff7675; /* Red color for price text when disabled */
+}
+
+.buy-button img {
+    margin-bottom: 3px;
+}
+
+.select-button {
+    background-color: #3498db;
+    color: white;
+}
+
+.selected-button {
+    background-color: #f1c40f;
+    color: #333;
+}
+
+/* --- CRYSTAL SHOP STYLES --- */
+#crystal-shop-screen .modal-content {
+    gap: 20px;
+    padding: 20px !important; /* Make space for back button */
+}
+
+#crystal-shop-screen .top-bar {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  right: 0;
+  padding: 30px;
+}
+
+.crystal-offers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    align-items: center;
+}
+
+.crystal-offer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%;
+    background-color: rgba(0,0,0,0.2);
+    padding: 10px 15px;
+    border-radius: 15px;
+}
+
+.crystal-offer-row img {
+    margin-bottom: 3px;
+}
+
+.crystal-amount {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.crystal-amount img {
+    width: 24px;
+    height: 24px;
+    vertical-align: bottom;
+}
+
+.get-crystals-btn {
+    width: 150px !important;
+    height: 55px !important;
+    font-size: 0.9em !important;
+    margin: 0;
+}
+
+#red-line {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: red;
+    z-index: 60;
+    border-radius: inherit;
+}
+
+/* --- СТИЛЬ ДЛЯ ПОЛНОЙ ОСТАНОВКИ АНИМАЦИЙ ПРИ ПАУЗЕ --- */
+#game-area.paused .falling-button,
+#game-area.paused .click-button {
+    animation-play-state: paused;
+}
+
+/* --- ОБНОВЛЕННЫЕ СТИЛИ ДЛЯ ЗАМОРОЖЕННЫХ КНОПОК --- */
+.get-crystals-btn.frozen {
+    /* Основной текст кнопки станет немного тусклее под фильтром */
+    color: #ffffff;
+    position: relative;
+    cursor: not-allowed;
+}
+
+/* Создаем само серое наложение поверх кнопки */
+.get-crystals-btn.frozen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Серый полупрозрачный фильтр */
+    background-color: rgba(50, 50, 50, 0.75);
+
+    /* Наследуем скругление углов, чтобы фильтр не вылезал за края кнопки */
+    border-radius: inherit;
+}
+
+/* Стилизуем сам таймер, делая его красным */
+.get-crystals-btn.frozen .cooldown-timer {
+    color: #ff4d4d;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* --- NEW LOADING SCREEN STYLES (REVISED) --- */
+
+@keyframes move-stripes {
+    0% { background-position: 0 0; }
+    100% { background-position: 0px 0; }
+}
+
+#loading-screen {
+    justify-content: flex-end;
+    align-items: center;
+    background-image: url('../img/background.jpg');
+    background-size: cover;
+    background-position: center;
+    padding-bottom: 20vh;
+    background-color: transparent;
+}
+
+#progress-container {
+    width: 80%;
+    max-width: 400px;
+}
+
+#progress-bar {
+    width: 100%;
+    height: 30px;
+    border-radius: 15px;
+    border: 3px solid orange;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.5); /* Фон для пустой части */
+    overflow: hidden; /* Обязательно для работы псевдо-элемента */
+}
+
+/* Этот псевдо-элемент будет нашим ЗАПОЛНЕНИЕМ */
+#progress-bar::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+
+    /* Ширина будет управляться из JavaScript через переменную --progress-width */
+    width: var(--progress-width, 0%);
+
+    border-radius: 15px;
+    background-color: #ff9800;
+    background-image: repeating-linear-gradient(
+        45deg,
+        #ffc107,
+        #ffc107 10px,
+        #ff9800 10px,
+        #ff9800 20px
+    );
+    animation: move-stripes 0.8s linear infinite;
+    transition: width 0.25s ease-out; /* Плавная анимация ширины */
+}
+
+#loading-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    line-height: 27px; /* Высота бара (30px) минус рамка (3px) */
+    text-align: center;
+    margin: 0;
+    font-size: 1em;
+    font-weight: bold;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+    z-index: 2; /* Поверх всего */
+}}

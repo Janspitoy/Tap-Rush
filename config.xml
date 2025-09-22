@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.touchcraft.taprush" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+    <name>Tap Rush</name>
+    <description>Sample Apache Cordova App</description>
+    <author email="ivan.kliuchyshche@litepix.es" href="https://touch-craft.com/en">
+        TouchCraft Games
+    </author>
+    <content src="index.html" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <access origin="*" />
+    <platform name="android">
+        <preference name="GradlePluginKotlinEnabled" value="true" />
+        <config-file parent="/manifest" target="AndroidManifest.xml">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+            <uses-permission android:name="android.permission.VIBRATE" />
+            <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+        </config-file>
+
+        <icon density="ldpi" src="resources/android/icon/drawable-ldpi-icon.png" />
+        <icon density="hdpi" src="resources/android/icon/drawable-ldpi-icon.png" />
+        <icon density="xhdpi" src="resources/android/icon/drawable-xhdpi-icon.png" />
+        <icon density="xxhdpi" src="resources/android/icon/drawable-xxhdpi-icon.png" />
+        <icon density="xxxhdpi" src="resources/android/icon/drawable-xxxhdpi-icon.png" />
+        <preference name="Orientation" value="portrait" />
+        <preference name="Fullscreen" value="true" />
+        <preference name="DisallowOverscroll" value="true" />
+        <preference name="FontSizeOverride" value="false" />
+        <preference name="AndroidScale" value="false" />
+        <preference name="AndroidXKotlinVersion" value="2.0.0" />
+        <preference name="SplashScreenDelay" value="1500" />
+        <preference name="FadeSplashScreenDuration" value="250" />
+        <preference name="SplashShowOnlyFirstTime" value="false" />
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="resources/android/splash/icon.xml" />
+        <preference name="AndroidWindowSplashScreenBackground" value="#116B18" />
+        <preference name="SplashMaintainAspectRatio" value="true" />
+        <preference name="GradlePluginKotlinVersion" value="2.0.21" />
+        <preference name="GradlePluginGoogleServicesEnabled" value="true" />
+    </platform>
+    <plugin name="admob-plus-cordova" spec="2.0.0-alpha.19">
+        <variable name="APP_ID_ANDROID" value="ca-app-pub-4411114348896099~7459878841" />
+    </plugin>
+    <plugin name="cordova-plugin-firebasex" spec="^18.0.7" />
+    <plugin name="cordova-plugin-vibration" spec="^3.1.1" />
+</widget>
