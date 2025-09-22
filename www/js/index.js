@@ -32,7 +32,7 @@ function vibrate(duration = 50) {
 
 // --- МЕНЕДЖЕР РЕКЛАМЫ И КРИСТАЛЛОВ ---
 const adManager = {
-    interstitialAdUnitId: 'ca-app-pub-4411114348896099/1525025888',
+    interstitialAdUnitId: 'ca-app-pub-00000000000/0000000000',
     lastInterstitialShowTime: 0,
     rewardContext: null,
     crystalsToDouble: 0,
@@ -1379,13 +1379,13 @@ async function startApp() {
                 marginBottom: 0
             });
             banner = new admob.BannerAd({
-                adUnitId: 'ca-app-pub-4411114348896099/3571824471',
+                adUnitId: 'ca-app-pub-0000000000/00000000000',
                 position: 'bottom',
                 offset: 0
             });
             await banner.show();
 
-            rewardedAd = new admob.RewardedAd({ adUnitId: 'ca-app-pub-4411114348896099/2368206405' });
+            rewardedAd = new admob.RewardedAd({ adUnitId: 'ca-app-pub-00000000000/000000000' });
             rewardedAd.on('reward', (reward) => {
                 if (adManager.rewardContext === 'crystalOffer') { adManager.processAdView(); }
                 else if (adManager.rewardContext === 'doubleCrystals') { adManager.grantDoubleCrystalsReward(); }
