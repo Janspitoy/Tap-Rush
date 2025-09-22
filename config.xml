@@ -40,7 +40,7 @@
         <preference name="GradlePluginGoogleServicesEnabled" value="true" />
     </platform>
     <plugin name="admob-plus-cordova" spec="2.0.0-alpha.19">
-        <variable name="APP_ID_ANDROID" value="ca-app-pub-4411114348896099~7459878841" />
+        <variable name="APP_ID_ANDROID" value="ca-app-pub-xxx~yyy" />
     </plugin>
     <plugin name="cordova-plugin-firebasex" spec="^18.0.7" />
     <plugin name="cordova-plugin-vibration" spec="^3.1.1" />
